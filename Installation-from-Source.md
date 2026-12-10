@@ -1,3 +1,7 @@
+Use this to run HexAlphaZero from its source code, for example with an NVIDIA GPU (CUDA) or on ARM64 Linux or Windows. Everyone else can simply [download the application](https://github.com/AVAtric/HexAlphaZero#download).
+
+**On this page:** [Requirements](#requirements) - [1. Get the code](#1-get-the-code) - [2. Python 3.14](#2-create-an-environment-with-python-314) - [3. Packages](#3-install-the-packages) - [4. Verify](#4-verify-the-installation) - [Updating](#updating) - [Troubleshooting](#troubleshooting)
+
 ## Requirements
 
 | | |
@@ -145,3 +149,14 @@ python -m pip install --upgrade -r requirements.txt
 ```
 
 Restart HexAlphaZero afterwards. Training runs and checkpoints are kept.
+
+## Troubleshooting
+
+| Problem | Solution |
+|---|---|
+| `error: HexAlphaZero needs Python 3.14 or newer` | The environment uses an older Python. Create a new one with Python 3.14 ([step 2](#2-create-an-environment-with-python-314)) and install the packages again; in an IDE select its interpreter. |
+| `python` is an old version or packages are missing | The environment is not active: run `conda activate hexalphazero` or `source .venv/bin/activate` (Windows: `.venv\Scripts\Activate.ps1`) and check `python --version`. |
+| `the window needs Tkinter` (Linux) | Install the Tk package of your distribution, e.g. `sudo apt install python3-tk`, or use a conda or uv environment. |
+| `error: ... already contains a run` | The run name exists. Resume it (`--resume`) or choose another `run_name`. |
+| CUDA is not found on Windows | The default PyTorch wheel is CPU-only: install the CUDA build ([step 3](#3-install-the-packages)). |
+| A Linux server without a desktop | Train on the [command line](Command-Line#training-on-a-server) there and look at the run on your own computer. |

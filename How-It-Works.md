@@ -2,9 +2,15 @@
   <img src="https://raw.githubusercontent.com/AVAtric/HexAlphaZero/main/img/system.jpeg" alt="The AlphaZero loop: self-play with MCTS and the network fills a replay buffer, the trainer updates the network, the arena evaluates it against the best network and an MCTS baseline" width="100%">
 </p>
 
+**On this page:** [Modules](#modules) - [Conventions](#conventions) - [Using a trained agent from your own code](#using-a-trained-agent-from-your-own-code) - [Performance notes](#performance-notes) - [The files of a run](#the-files-of-a-run)
+
+## The AlphaZero loop
+
 Self-play games, guided by the search and the current network, fill a replay buffer. The trainer
 updates the network from batches of these positions. The arena plays the new network against the
 best one so far and against a fixed MCTS baseline (Elo), and the best network continues the self-play.
+
+## Modules
 
 | Module | Purpose |
 |---|---|
@@ -47,7 +53,7 @@ state.play(info.action)
 move_function = agent.as_engine_machine()
 ```
 
-# Performance notes
+## Performance notes
 
 * On CPU, small networks are latency-bound. `selfplay.num_workers = -1` (default) runs
   several single-threaded self-play processes, which was about 4× faster than one
@@ -56,7 +62,10 @@ move_function = agent.as_engine_machine()
 * The `hex7` template needs about 10 to 30 s per iteration on an 8-core CPU or Apple Silicon Mac
   (the Templates page shows the estimate for your computer). `hex9`/`hex11` are meant for a GPU.
 
-# Outputs of a run (`runs/<run_name>/`)
+## The files of a run
+
+Every run is a folder `runs/<run_name>/` of the project folder:
+
 
 `config.json` (the settings, including a learning rate lowered by an automatic recovery), `template.json`
 (the template it was started from), `train.log`, `metrics.jsonl` (one line per iteration, including the

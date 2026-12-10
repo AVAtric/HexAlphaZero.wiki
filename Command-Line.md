@@ -10,6 +10,8 @@ HexAlphaZero.app/Contents/MacOS/HexAlphaZero <command>       # macOS
 
 Without a command the window opens. `<command> --help` lists all options of a command.
 
+**On this page:** [The project folder](#the-project-folder) - [Commands](#commands) - [Changing settings](#changing-settings) - [Training on a server](#training-on-a-server)
+
 ## The project folder
 
 Runs, templates and saved games live in a project folder. Every command uses the same folder as the

@@ -1,0 +1,1 @@
+[HexAlphaZero](https://github.com/AVAtric/HexAlphaZero) - [Download](https://github.com/AVAtric/HexAlphaZero/releases/latest) - [Changes](https://github.com/AVAtric/HexAlphaZero/blob/main/CHANGELOG.md) - [Report a problem](https://github.com/AVAtric/HexAlphaZero/issues)

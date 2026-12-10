@@ -1,9 +1,15 @@
-**[Home](Home)**
+**[HexAlphaZero](Home)**
 
-- [The window (GUI)](The-Window)
+**Use it**
+- [The window](The-Window)
 - [Command line](Command-Line)
 - [Templates and learning](Templates-and-Learning)
+
+**Set it up**
 - [Installation from source](Installation-from-Source)
+
+**Under the hood**
 - [How it works](How-It-Works)
 
-[README and downloads](https://github.com/AVAtric/HexAlphaZero#readme)
+---
+[Download](https://github.com/AVAtric/HexAlphaZero/releases/latest) - [README](https://github.com/AVAtric/HexAlphaZero#readme) - [Issues](https://github.com/AVAtric/HexAlphaZero/issues)

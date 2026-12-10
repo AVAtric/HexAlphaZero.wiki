@@ -1,14 +1,30 @@
-# HexAlphaZero
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AVAtric/HexAlphaZero/main/img/banner.jpeg" alt="HexAlphaZero" width="100%">
+</p>
 
-The [README](https://github.com/AVAtric/HexAlphaZero#readme) covers the download and the first agent. These pages go further:
+**HexAlphaZero** builds an AI for the board game Hex the way AlphaZero learned Go and chess: only by
+playing against itself. This wiki explains every part of it. To download it and train a first agent,
+start with the [README](https://github.com/AVAtric/HexAlphaZero#readme).
 
-| Page | Contents |
+## Start here
+
+| I want to ... | Read |
 |---|---|
-| [The window (GUI)](The-Window) | Every page, expert mode and the control room, Settings, disk space, closing the window, log files. |
-| [Command line](Command-Line) | All commands, the project folder, overriding settings, training on a server. |
-| [Templates and learning](Templates-and-Learning) | Base and own templates, the wizard, time estimates and checks, the most important settings, and how the software learns from its own runs. |
-| [Installation from source](Installation-from-Source) | Python 3.14 environments (conda, venv, uv), GPU support, verifying, updating. |
-| [How it works](How-It-Works) | The AlphaZero loop, every module, conventions, using an agent from your own code, performance, the files of a run. |
+| use the window: train, play, review games | [The window](The-Window) |
+| train on the command line or on a server | [Command line](Command-Line) |
+| understand or change the training settings | [Templates and learning](Templates-and-Learning) |
+| run it from the source code, for example on an NVIDIA GPU | [Installation from source](Installation-from-Source) |
+| know how the AI and the code work | [How it works](How-It-Works) |
 
-For contributors: [CONTRIBUTING.md](https://github.com/AVAtric/HexAlphaZero/blob/main/CONTRIBUTING.md) (development, tests and how releases are made)
-and [CHANGELOG.md](https://github.com/AVAtric/HexAlphaZero/blob/main/CHANGELOG.md).
+## In one minute
+
+1. **Download** the file for your system from the [latest release](https://github.com/AVAtric/HexAlphaZero/releases/latest) and start it.
+2. On the **Overview** page click **Open the wizard**, answer four questions, and press **Start training**.
+3. When the first iteration is done, press **Play against it**.
+
+Everything else (text size, Expert mode, the device for playing, disk space) is in **File > Settings...**.
+
+## Help
+
+Questions, problems and ideas: [GitHub issues](https://github.com/AVAtric/HexAlphaZero/issues). For a
+problem, please add your system, the version (**Help > About**) and the log file (**File > Show log files**).

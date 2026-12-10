@@ -1,3 +1,7 @@
+**On this page:** [Templates](#templates) - [Frequently used settings](#frequently-used-settings) - [How the software learns](#how-the-software-learns)
+
+## Templates
+
 A template is a TOML file that describes a training run. The base templates ship with the program
 ([`hexzero/base_templates/`](https://github.com/AVAtric/HexAlphaZero/tree/main/hexzero/base_templates)); your own templates are kept in `templates/` of the
 project folder. Templates are managed on the **Templates** page of the GUI:
@@ -29,6 +33,8 @@ evaluation and overhead, with a likely range and whether it is based on measurem
 computer) and **checks** such as "training only starts after 3 iterations", "evaluation takes 47 % of
 the time" or "an odd number of evaluation games".
 
+## Frequently used settings
+
 On the command line, `--template NAME` trains with the base or own template of that name, `--config PATH` with any TOML
 file, and `--set section.key=value` overrides single values, for example
 `--set mcts.num_simulations=400 --set run_name=exp2`. Frequently used keys:
@@ -48,7 +54,7 @@ Every key is documented in the GUI editor and in [`hexzero/templates.py`](https:
 (`SCHEMA`); the defaults are in [`hexzero/config.py`](https://github.com/AVAtric/HexAlphaZero/blob/main/hexzero/config.py). Settings that can never work,
 such as a replay buffer smaller than the size at which training starts, are rejected with a clear message.
 
-# How the software learns
+## How the software learns
 
 HexAlphaZero improves with use. The learning engine
 ([`hexzero/learning.py`](https://github.com/AVAtric/HexAlphaZero/blob/main/hexzero/learning.py)) reads what every run recorded (`config.json`,
