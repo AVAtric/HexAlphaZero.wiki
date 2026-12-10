@@ -46,6 +46,9 @@ Details: [Templates and learning](Templates-and-Learning).
 
 A run whose process disappeared (crash, reboot) is shown as **interrupted** and can be resumed.
 
+Training started from the window runs at a lower priority than the window itself, so the window stays
+responsive while it works. When nothing else needs the processor the training is as fast as before.
+
 ### Play
 
 Play X or O against any network, the search engine with random games ("rollout") or a random player,
