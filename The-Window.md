@@ -12,11 +12,12 @@ The visible page updates itself every one or two seconds.
 
 ## Choosing the game
 
-The box at the top left of the sidebar (also **View > Game**) chooses the game: **Hex** or
-**Checkers**. Every page is then built for that game and lists only its training runs, networks,
+The box at the top left of the sidebar (also **View > Game**) chooses the game: **Hex**,
+**Checkers** or **Chess**. Every page is then built for that game and lists only its training runs, networks,
 templates, matches and saved games; runs and files of HexAlphaZero 1.3 and older are Hex. Training
-runs of the other game keep running, and the window remembers the game for the next start. The rules
-of Checkers and how its moves are entered are on the [Checkers](Checkers) page.
+runs of other games keep running, and the window remembers the game for the next start. The rules
+of Checkers and Chess and how their moves are entered are on the [Checkers](Checkers) and
+[Chess](Chess) pages.
 
 ## The pages
 

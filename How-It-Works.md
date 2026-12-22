@@ -14,10 +14,12 @@ best one so far and against a fixed MCTS baseline (Elo), and the best network co
 
 | Module | Purpose |
 |---|---|
-| `hexzero/games.py` | The game registry: a `GameSpec` per game (board sizes, network planes, symmetry, player names, notation, rules) and the `GameState` interface every engine offers. Everything below works through it. |
-| `hexzero/checkers.py` | Checkers engine (English draughts): compulsory captures, multi-jumps as moves of the same player, kings, draw rules, canonical encoding by a 180° rotation with colour swap. See [Checkers](Checkers). |
-| `hexzero/game.py` | Fast Hex engine: flat board, flood-fill win check from the last stone, canonical (player-to-move) encoding via transpose + colour swap, 180° augmentation. Cross-checked against an independent breadth-first search in the tests. |
-| `hexzero/network.py` | Fully convolutional residual network with squeeze-excitation (global pooling). The policy head gives one logit per cell and policy plane (Hex 1, Checkers 8), and the value head uses mean+max pooling → tanh. It works for any board size. |
+| `hexzero/games/base.py` | The `GameState` interface every engine offers and the `GameSpec` that describes a game: board sizes, network planes, symmetry, players, rules and notation, its `Look` in the window (board style, pieces, colours, editor palette) and its `Planning` (wizard, time estimates, size notes, default template). Everything else works through it. |
+| `hexzero/games/__init__.py` | The registry: `GAME_MODULES` lists the game modules, `get_game(name)` returns a spec. |
+| `hexzero/games/chess.py` | Chess engine (8x8 FIDE rules and Los Alamos 6x6): make/unmake legality check, castling, en passant, promotions, all draw rules, 73-plane AlphaZero move encoding, standard algebraic notation. Checked against perft counts. See [Chess](Chess). |
+| `hexzero/games/checkers.py` | Checkers engine (English draughts): compulsory captures, multi-jumps as moves of the same player, kings, draw rules, canonical encoding by a 180° rotation with colour swap. See [Checkers](Checkers). |
+| `hexzero/games/hex.py` | Fast Hex engine: flat board, flood-fill win check from the last stone, canonical (player-to-move) encoding via transpose + colour swap, 180° augmentation. Cross-checked against an independent breadth-first search in the tests. |
+| `hexzero/network.py` | Fully convolutional residual network with squeeze-excitation (global pooling). The policy head gives one logit per cell and policy plane (Hex 1, Checkers 8, Chess 73), and the value head uses mean+max pooling → tanh. It works for any board size. |
 | `hexzero/mcts.py` | PUCT with the AlphaZero `c_puct(N)` schedule, FPU reduction, root Dirichlet noise, virtual loss, tree reuse, and `batched_search`, which serves leaves of many trees with one network call. |
 | `hexzero/evaluator.py` | Batched NN evaluator with an LRU transposition cache; uniform and random-rollout evaluators (baseline). |
 | `hexzero/selfplay.py` | Lock-step self-play of many games, playout-cap randomisation (KataGo), optional pool of worker processes. |
@@ -31,12 +33,34 @@ best one so far and against a fixed MCTS baseline (Elo), and the best network co
 | `hexzero/agent.py` | Playing agent with analysis (win probability, top moves, PV), plus an adapter for `HexPosition.human_vs_machine`. |
 | `hexzero/cli.py`, `hexzero/runtime.py` | Command line (the GUI is the default command); where the program runs (source, package or executable), the project folder and how to start training processes. |
 | `hexzero/services/` | Everything the interface does, independent of it: `workspace.py` (runs, checkpoints, games, disk usage and clean-up), `training.py` (training processes: start, stop, kill, switch device), `analysis.py` (positions, MCTS, control-room data), `jobs.py` (matches, tournaments, Elo), `template_service.py` (templates and learning); `Services` bundles them for one project folder. |
-| `hexzero/desktop/` | The native window (Tkinter): `app.py` (window, navigation, menu, closing, error handling and logging), `theme.py` (dark theme, high-DPI scaling, text size), `preferences.py` (the Settings dialog), `widgets.py` (background tasks, the Hex board and charts drawn on canvases), `boards.py` (the Checkers board, move input and the per-game view the pages use), one module per page in `pages/`. |
+| `hexzero/desktop/` | The native window (Tkinter): `app.py` (window, navigation, menu, closing, error handling and logging), `theme.py` (dark theme, high-DPI scaling, text size), `preferences.py` (the Settings dialog), `widgets.py` (background tasks, the Hex board and charts drawn on canvases), `boards.py` (the board of squares, move input and the per-game view the pages use), `pieces.py` (the stone and piece pictures, read without extra libraries), one module per page in `pages/`. |
 | `packaging/` | PyInstaller spec, launcher and icons of the desktop application, the license check, and `release.py` (versions and the `#r` / `#b` / `#v` commit markers); [`release.yml`](https://github.com/AVAtric/HexAlphaZero/blob/main/.github/workflows/release.yml) builds the application for every system. |
+
+## Adding a game
+
+A game is one module in `hexzero/games/`; nothing else in the program names a game.
+
+1. Write the engine: a state class with the methods of `GameState` in `hexzero/games/base.py`
+   (`legal_actions`, `play`, `encode`, the canonical policy mapping, `random_playout_winner`,
+   `from_board`, ...). Actions are `plane x size^2 + square`.
+2. Define `SPEC = GameSpec(...)` at the end of the module: sizes, network planes, players, rules text,
+   notation, a `Look` (board style `hex` or `square`, input `place` or `move`, the picture of each
+   piece value, colours, the editor palette) and a `Planning` (game length and branching for the
+   wizard and time estimates, notes on the board sizes, the default template).
+3. Add the module name to `GAME_MODULES` in `hexzero/games/__init__.py`.
+4. Add templates as `hexzero/base_templates/<game><size>.toml` with `game.name` set; they are found
+   by their files.
+5. Put the piece pictures in `img/stones/<colour>.png` or `img/figures/<white|black>/<piece>.png` and
+   run `python packaging/make_pieces.py` (needs Pillow). It writes the 256-pixel pictures the window
+   draws to `hexzero/desktop/pieces/` (`stone-<colour>.png`, `<white|black>-<piece>.png`).
+
+The window, the wizard, the trainer, the arena and the command line then offer the game. The tests in
+`tests/test_app.py` check that every picture a game names exists, and the smoke test opens every page
+for every game.
 
 ## Conventions
 
-Player `+1` (X, "white") moves first and connects left–right. Player `-1` (O, "black")
+Hex: player `+1` (X, "white") moves first and connects left–right. Player `-1` (O, "black")
 connects top–bottom. Cell `(row, col)` has the index `row * size + col`. Moves are written as
 column letter + row number (`C4`).
 

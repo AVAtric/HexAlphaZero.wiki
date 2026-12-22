@@ -5,6 +5,7 @@
 - [Command line](Command-Line)
 - [Templates and learning](Templates-and-Learning)
 - [Checkers](Checkers)
+- [Chess](Chess)
 
 **Set it up**
 - [Installation from source](Installation-from-Source)
