@@ -6,9 +6,17 @@ HexAlphaZero is one native window for Windows, macOS and Linux. It needs no brow
 adapts to high-resolution screens, and keeps working while searches and matches run in the background.
 The visible page updates itself every one or two seconds.
 
-**On this page:** [The pages](#the-pages) - [Expert mode and the control room](#expert-mode-and-the-control-room) -
+**On this page:** [Choosing the game](#choosing-the-game) - [The pages](#the-pages) - [Expert mode and the control room](#expert-mode-and-the-control-room) -
 [Settings](#settings) - [Disk space](#disk-space) - [Closing the window](#closing-the-window) -
 [Errors and log files](#errors-and-log-files) - [Keyboard](#keyboard)
+
+## Choosing the game
+
+The box at the top left of the sidebar (also **View > Game**) chooses the game: **Hex** or
+**Checkers**. Every page is then built for that game and lists only its training runs, networks,
+templates, matches and saved games; runs and files of HexAlphaZero 1.3 and older are Hex. Training
+runs of the other game keep running, and the window remembers the game for the next start. The rules
+of Checkers and how its moves are entered are on the [Checkers](Checkers) page.
 
 ## The pages
 

@@ -4,6 +4,7 @@
 - [The window](The-Window)
 - [Command line](Command-Line)
 - [Templates and learning](Templates-and-Learning)
+- [Checkers](Checkers)
 
 **Set it up**
 - [Installation from source](Installation-from-Source)

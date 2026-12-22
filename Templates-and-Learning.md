@@ -15,6 +15,11 @@ project folder. Templates are managed on the **Templates** page of the GUI:
   | `hex7` | 7x7 | 5 x 48 | a real run on a multi-core CPU or Mac (about 10 to 30 s per iteration) |
   | `hex9` | 9x9 | 8 x 64 | a GPU |
   | `hex11` | 11x11 | 10 x 96 | a GPU and many hours |
+  | `checkers6` | Checkers 6x6 | 4 x 32 | a first Checkers agent within about an hour |
+  | `checkers8` | Checkers 8x8 | 5 x 48 | the standard Checkers board, several hours |
+
+  The Templates page lists the templates of the game chosen at the top left. The game of a template is
+  the setting `game.name` (`hex` or `checkers`; files without it are Hex).
 
 - **Your templates** can be edited and deleted, except while a running run uses them. They are
   "adaptive" by default: the software may apply findings it is certain about (see below). Untick

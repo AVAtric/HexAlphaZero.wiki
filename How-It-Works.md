@@ -14,8 +14,10 @@ best one so far and against a fixed MCTS baseline (Elo), and the best network co
 
 | Module | Purpose |
 |---|---|
-| `hexzero/game.py` | Fast engine: flat board, flood-fill win check from the last stone, canonical (player-to-move) encoding via transpose + colour swap, 180° augmentation. Cross-checked against an independent breadth-first search in the tests. |
-| `hexzero/network.py` | Fully convolutional residual network with squeeze-excitation (global pooling). The policy head gives one logit per cell and the value head uses mean+max pooling → tanh. It works for any board size. |
+| `hexzero/games.py` | The game registry: a `GameSpec` per game (board sizes, network planes, symmetry, player names, notation, rules) and the `GameState` interface every engine offers. Everything below works through it. |
+| `hexzero/checkers.py` | Checkers engine (English draughts): compulsory captures, multi-jumps as moves of the same player, kings, draw rules, canonical encoding by a 180° rotation with colour swap. See [Checkers](Checkers). |
+| `hexzero/game.py` | Fast Hex engine: flat board, flood-fill win check from the last stone, canonical (player-to-move) encoding via transpose + colour swap, 180° augmentation. Cross-checked against an independent breadth-first search in the tests. |
+| `hexzero/network.py` | Fully convolutional residual network with squeeze-excitation (global pooling). The policy head gives one logit per cell and policy plane (Hex 1, Checkers 8), and the value head uses mean+max pooling → tanh. It works for any board size. |
 | `hexzero/mcts.py` | PUCT with the AlphaZero `c_puct(N)` schedule, FPU reduction, root Dirichlet noise, virtual loss, tree reuse, and `batched_search`, which serves leaves of many trees with one network call. |
 | `hexzero/evaluator.py` | Batched NN evaluator with an LRU transposition cache; uniform and random-rollout evaluators (baseline). |
 | `hexzero/selfplay.py` | Lock-step self-play of many games, playout-cap randomisation (KataGo), optional pool of worker processes. |
@@ -29,7 +31,7 @@ best one so far and against a fixed MCTS baseline (Elo), and the best network co
 | `hexzero/agent.py` | Playing agent with analysis (win probability, top moves, PV), plus an adapter for `HexPosition.human_vs_machine`. |
 | `hexzero/cli.py`, `hexzero/runtime.py` | Command line (the GUI is the default command); where the program runs (source, package or executable), the project folder and how to start training processes. |
 | `hexzero/services/` | Everything the interface does, independent of it: `workspace.py` (runs, checkpoints, games, disk usage and clean-up), `training.py` (training processes: start, stop, kill, switch device), `analysis.py` (positions, MCTS, control-room data), `jobs.py` (matches, tournaments, Elo), `template_service.py` (templates and learning); `Services` bundles them for one project folder. |
-| `hexzero/desktop/` | The native window (Tkinter): `app.py` (window, navigation, menu, closing, error handling and logging), `theme.py` (dark theme, high-DPI scaling, text size), `preferences.py` (the Settings dialog), `widgets.py` (background tasks, hex board and charts drawn on canvases), one module per page in `pages/`. |
+| `hexzero/desktop/` | The native window (Tkinter): `app.py` (window, navigation, menu, closing, error handling and logging), `theme.py` (dark theme, high-DPI scaling, text size), `preferences.py` (the Settings dialog), `widgets.py` (background tasks, the Hex board and charts drawn on canvases), `boards.py` (the Checkers board, move input and the per-game view the pages use), one module per page in `pages/`. |
 | `packaging/` | PyInstaller spec, launcher and icons of the desktop application, the license check, and `release.py` (versions and the `#r` / `#b` / `#v` commit markers); [`release.yml`](https://github.com/AVAtric/HexAlphaZero/blob/main/.github/workflows/release.yml) builds the application for every system. |
 
 ## Conventions
@@ -48,6 +50,11 @@ agent = AlphaZeroAgent.from_checkpoint("runs/hex7/checkpoints/best.pt", simulati
 state = HexState(7)
 info = agent.analyse(state)          # best move, expected result (-1..1), top moves, principal variation
 state.play(info.action)
+
+# any game: the agent knows the game and board size it was trained for
+agent = AlphaZeroAgent.from_checkpoint("runs/checkers8/checkpoints/best.pt", simulations=400)
+state = agent.new_game()             # a CheckersState for a Checkers network
+state.play(agent.select_action(state))
 
  for engines that pass a 2-D board (rows of 1 / -1 / 0) and the legal (row, col) moves:
 move_function = agent.as_engine_machine()
