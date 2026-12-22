@@ -33,7 +33,7 @@ folder if it is a project folder, else `HexAlphaZero` in your home folder.
 | `templates` | Lists the templates with the estimated training time on this computer. |
 | `insights` | Shows what the software has learned from past runs. |
 | `play CHECKPOINT [--human first\|second\|none] [--sims N]` | Plays in the terminal. |
-| `arena A B [--games N] [--sims N] [--sims-b N]` | Matches two players: checkpoint paths, `rollout` or `random`. Without a checkpoint give `--game hex\|checkers\|chess\|reversi` and `--size N`. Draws count half. |
+| `arena A B [--games N] [--sims N] [--sims-b N]` | Matches two players: checkpoint paths, `rollout` or `random`. Without a checkpoint give `--game hex\|checkers\|chess\|reversi\|gomoku` and `--size N`. Draws count half. |
 | `plot RUN_FOLDER` | Draws the metrics of a run into `metrics.png` (needs matplotlib). |
 | `--version` | Prints the version. |
 

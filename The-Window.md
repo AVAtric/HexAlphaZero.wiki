@@ -13,11 +13,11 @@ The visible page updates itself every one or two seconds.
 ## Choosing the game
 
 The box at the top left of the sidebar (also **View > Game**) chooses the game: **Hex**,
-**Checkers**, **Chess** or **Reversi**. Every page is then built for that game and lists only its training runs, networks,
+**Checkers**, **Chess**, **Reversi** or **Gomoku**. Every page is then built for that game and lists only its training runs, networks,
 templates, matches and saved games; runs and files of HexAlphaZero 1.3 and older are Hex. Training
 runs of other games keep running, and the window remembers the game for the next start. The rules
-of Checkers, Chess and Reversi and how their moves are entered are on the [Checkers](Checkers),
-[Chess](Chess) and [Reversi](Reversi) pages.
+of the games and how their moves are entered are on the [Checkers](Checkers), [Chess](Chess),
+[Reversi](Reversi) and [Gomoku](Gomoku) pages.
 
 ## The pages
 

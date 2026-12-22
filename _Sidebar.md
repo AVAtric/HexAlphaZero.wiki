@@ -7,6 +7,7 @@
 - [Checkers](Checkers)
 - [Chess](Chess)
 - [Reversi](Reversi)
+- [Gomoku](Gomoku)
 
 **Set it up**
 - [Installation from source](Installation-from-Source)

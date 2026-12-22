@@ -21,9 +21,11 @@ project folder. Templates are managed on the **Templates** page of the GUI:
   | `chess8` | Chess 8x8 | 6 x 64 | the full game; a GPU and days |
   | `reversi6` | Reversi 6x6 | 4 x 32 | a first Reversi agent on a CPU |
   | `reversi8` | Reversi 8x8 | 6 x 64 | the Othello board; many hours, a GPU helps |
+  | `gomoku9` | Gomoku 9x9 | 5 x 48 | the quickest Gomoku run |
+  | `gomoku15` | Gomoku 15x15 | 6 x 64 | the standard board; a GPU helps |
 
   The Templates page lists the templates of the game chosen at the top left. The game of a template is
-  the setting `game.name` (`hex`, `checkers`, `chess` or `reversi`; files without it are Hex).
+  the setting `game.name` (`hex`, `checkers`, `chess`, `reversi` or `gomoku`; files without it are Hex).
 
 - **Your templates** can be edited and deleted, except while a running run uses them. They are
   "adaptive" by default: the software may apply findings it is certain about (see below). Untick
