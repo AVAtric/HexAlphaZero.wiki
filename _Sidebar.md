@@ -6,6 +6,7 @@
 - [Templates and learning](Templates-and-Learning)
 - [Checkers](Checkers)
 - [Chess](Chess)
+- [Reversi](Reversi)
 
 **Set it up**
 - [Installation from source](Installation-from-Source)

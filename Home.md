@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/AVAtric/HexAlphaZero/main/img/banner.jpeg" alt="HexAlphaZero" width="100%">
 </p>
 
-**HexAlphaZero** builds an AI for the board games Hex, Checkers and Chess the way AlphaZero learned Go and
+**HexAlphaZero** builds an AI for the board games Hex, Checkers, Chess and Reversi the way AlphaZero learned Go and
 chess: only by playing against itself. This wiki explains every part of it. To download it and train a first agent,
 start with the [README](https://github.com/AVAtric/HexAlphaZero#readme).
 
@@ -16,12 +16,13 @@ start with the [README](https://github.com/AVAtric/HexAlphaZero#readme).
 | run it from the source code, for example on an NVIDIA GPU | [Installation from source](Installation-from-Source) |
 | play or train Checkers | [Checkers](Checkers) |
 | play or train Chess | [Chess](Chess) |
+| play or train Reversi | [Reversi](Reversi) |
 | know how the AI and the code work | [How it works](How-It-Works) |
 
 ## In one minute
 
 1. **Download** the file for your system from the [latest release](https://github.com/AVAtric/HexAlphaZero/releases/latest) and start it.
-2. Choose the game at the top left (Hex, Checkers or Chess). On the **Overview** page click **Open the wizard**, answer four questions, and press **Start training**.
+2. Choose the game at the top left (Hex, Checkers, Chess or Reversi). On the **Overview** page click **Open the wizard**, answer four questions, and press **Start training**.
 3. When the first iteration is done, press **Play against it**.
 
 Everything else (text size, Expert mode, the device for playing, disk space) is in **File > Settings...**.

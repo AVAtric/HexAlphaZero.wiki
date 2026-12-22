@@ -50,7 +50,7 @@ of the same player in the move list (`c3xe5 e5xc7`). The command line accepts th
 
 | Template | Board | Network | Meant for |
 |---|---|---|---|
-| `checkers6` | 6x6 | 4 blocks x 32 channels | a first agent on a CPU or Mac within about an hour |
+| `checkers6` | 6x6 | 4 blocks x 32 channels | a first agent on a CPU or Mac in well under an hour |
 | `checkers8` | 8x8 | 5 x 48 | the standard board, several hours on a modern CPU or Apple Silicon Mac |
 
 The wizard plans Checkers runs as well (on the Templates page while Checkers is chosen). On the command line:
